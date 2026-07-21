@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Strict CSP (R13 / ARCHITECTURE §4 F1-F2). connect-src 'none' closes every
+       fetch/XHR/beacon/websocket; everything else is 'self' (local files) so the
+       page renders with ZERO outbound network. No 'unsafe-inline' — all CSS and JS
+       are external, no inline styles or event handlers anywhere. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="First Light — a ticketed, immersive night-sky exhibition built from real survey light. Four rooms, from full dark to a slow, manufactured dawn. Brooklyn Navy Yard, October–December.">
+  <title>First Light · A Cosmos Exhibition</title>
+
+  <!-- Styling truth lives under app/css/ (ARCHITECTURE §2 styles package). Load
+       order: tokens -> base -> atoms -> molecules. Fonts are bundled locally and
+       referenced by @font-face in tokens.css; no CDN, no @import, no network. -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/atoms.css">
+  <link rel="stylesheet" href="css/molecules.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ================= IN-PAGE NAV (R17) ================= -->
+  <nav class="navbar" aria-label="Primary">
+    <div class="wrap navbar__inner">
+      <a class="navbar__brand" href="#top"><b>First Light</b><span class="navbar__brand-suffix"> · A Cosmos Exhibition</span></a>
+      <ul class="navbar__links">
+        <li><a class="navbar__link" href="#experience">Experience</a></li>
+        <li><a class="navbar__link" href="#story">Story</a></li>
+        <li><a class="navbar__link" href="#visit">Visit</a></li>
+        <li><a class="navbar__link" href="#gallery">Gallery</a></li>
+      </ul>
+      <button class="btn navbar__cta" type="button" data-book>Book a session</button>
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <!-- ================= HERO (R1/R2) — immersive light field ================= -->
+    <header class="hero" id="top">
+      <div class="atmosphere" aria-hidden="true">
+        <div class="atmosphere__field" data-parallax="0.05"></div>
+        <canvas class="atmosphere__stars" id="stars" data-parallax="0.12"></canvas>
+        <div class="atmosphere__aurora"></div>
+      </div>
+      <div class="wrap">
+        <div class="hero__copy">
+          <p class="brandmark">First Light · A Cosmos Exhibition</p>
+          <h1 class="h-display">An hour spent learning<br>to see <em>the dark.</em></h1>
+          <p class="lede">An immersive walk through the night sky, built from real survey light — from full dark to a slow dawn.</p>
+          <div class="cta-row">
+            <button class="btn btn--lg" type="button" data-book>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6.3 6.3l2.1 2.1M15.6 15.6l2.1 2.1M17.7 6.3l-2.1 2.1M8.4 15.6l-2.1 2.1"/></svg>
+              Book a session
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= EXPERIENCE (R3) — cascading light panels ============= -->
+    <section class="section" id="experience" aria-labelledby="experience-head">
+      <div class="section__depth section__depth--exp" data-parallax="0.07" aria-hidden="true"></div>
+      <div class="wrap">
+        <p class="eyebrow">Four rooms, one descent into the dark</p>
+        <h2 class="h-headline section__head" id="experience-head">The experience, room by room</h2>
+        <!-- render.js clones #tpl-act once per chapter into #acts, adding .act--N -->
+        <div class="acts" id="acts"></div>
+      </div>
+    </section>
+
+    <!-- ================= STORY (R4) — editorial concept block ================= -->
+    <section class="section" id="story" aria-labelledby="story-head">
+      <div class="section__depth section__depth--story" data-parallax="0.13" aria-hidden="true"></div>
+      <div class="wrap">
+        <p class="eyebrow">The story behind it</p>
+        <h2 class="h-headline section__head" id="story-head">A room built from the light itself</h2>
+        <div class="story__grid">
+          <div>
+            <p class="story__lead" id="story-lead"></p>
+            <div class="story__body" id="story-body"></div>
+          </div>
+          <div class="credits">
+            <p class="credits__studio" id="credits-studio"></p>
+            <p class="credits__studio-note" id="credits-studio-note"></p>
+            <ul class="credits__list" id="credits-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PLAN YOUR VISIT (R5/R9) ============================== -->
+    <section class="section" id="visit" aria-labelledby="visit-head">
+      <div class="wrap">
+        <p class="eyebrow">Plan your visit</p>
+        <h2 class="h-headline section__head" id="visit-head">Evenings, October through December</h2>
+
+        <dl class="plan__facts">
+          <div><dt class="fact__label">Venue</dt><dd class="fact__value" id="fact-venue"></dd></div>
+          <div><dt class="fact__label">Address</dt><dd class="fact__value" id="fact-address"></dd></div>
+          <div><dt class="fact__label">Season</dt><dd class="fact__value" id="fact-season"></dd></div>
+          <div><dt class="fact__label">Days</dt><dd class="fact__value" id="fact-days"></dd></div>
+          <div><dt class="fact__label">Session times</dt><dd class="fact__value" id="fact-times"></dd></div>
+          <div><dt class="fact__label">Duration</dt><dd class="fact__value" id="fact-duration"></dd></div>
+          <div class="fact--wide"><dt class="fact__label">Accessibility</dt><dd class="fact__value" id="fact-access"></dd></div>
+        </dl>
+
+        <p class="eyebrow">Sessions this season</p>
+        <ul class="sessions" id="sessions" aria-label="Session availability"></ul>
+
+        <div class="tiers" id="tiers"></div>
+      </div>
+    </section>
+
+    <!-- ================= GALLERY (R6) — art-directed vector/gradient frames === -->
+    <section class="section" id="gallery" aria-labelledby="gallery-head">
+      <div class="section__depth section__depth--gallery" data-parallax="0.20" aria-hidden="true"></div>
+      <div class="wrap">
+        <p class="eyebrow">A few framed views</p>
+        <h2 class="h-headline section__head" id="gallery-head">Made of light, not photographs</h2>
+        <div class="gallery__grid">
+
+          <figure class="frame">
+            <div class="frame__art">
+              <svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <polyline class="art-line" points="70,54 104,96 138,128 118,182 96,158 138,128 176,166 206,124 178,92 216,58"/>
+                <circle class="art-star" cx="70" cy="54" r="2.6"/>
+                <circle class="art-star art-star--gold" cx="104" cy="96" r="3.1"/>
+                <circle class="art-star" cx="138" cy="128" r="2.2"/>
+                <circle class="art-star" cx="118" cy="182" r="2.4"/>
+                <circle class="art-star art-star--rose" cx="96" cy="158" r="2.8"/>
+                <circle class="art-star" cx="176" cy="166" r="2.3"/>
+                <circle class="art-star art-star--rose" cx="206" cy="124" r="3"/>
+                <circle class="art-star" cx="178" cy="92" r="2.1"/>
+                <circle class="art-star" cx="216" cy="58" r="2.5"/>
+              </svg>
+            </div>
+            <figcaption class="frame__caption">
+              <h3 class="frame__title" id="gallery-title-orion"></h3>
+              <p class="caption" id="gallery-caption-orion"></p>
+            </figcaption>
+          </figure>
+
+          <figure class="frame">
+            <div class="frame__art frame__art--nebula">
+              <svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <circle class="art-dust" cx="118" cy="96" r="2.2"/>
+                <circle class="art-star" cx="212" cy="70" r="1.8"/>
+                <circle class="art-star art-star--gold" cx="244" cy="150" r="2.4"/>
+                <circle class="art-star" cx="80" cy="176" r="1.6"/>
+                <circle class="art-star" cx="160" cy="132" r="2"/>
+                <circle class="art-star art-star--rose" cx="190" cy="188" r="1.9"/>
+                <circle class="art-star" cx="270" cy="106" r="1.5"/>
+              </svg>
+            </div>
+            <figcaption class="frame__caption">
+              <h3 class="frame__title" id="gallery-title-nebula"></h3>
+              <p class="caption" id="gallery-caption-nebula"></p>
+            </figcaption>
+          </figure>
+
+          <figure class="frame">
+            <div class="frame__art">
+              <svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <circle class="art-orbit" cx="160" cy="120" r="34"/>
+                <circle class="art-ring"  cx="160" cy="120" r="66"/>
+                <circle class="art-orbit" cx="160" cy="120" r="98"/>
+                <circle class="art-core"  cx="160" cy="120" r="5"/>
+                <circle class="art-dust"  cx="226" cy="120" r="3.4"/>
+                <circle class="art-star art-star--gold" cx="160" cy="54" r="2.6"/>
+                <circle class="art-star" cx="94" cy="120" r="2.2"/>
+              </svg>
+            </div>
+            <figcaption class="frame__caption">
+              <h3 class="frame__title" id="gallery-title-orbits"></h3>
+              <p class="caption" id="gallery-caption-orbits"></p>
+            </figcaption>
+          </figure>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER (R12) ================= -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__cols">
+        <div class="footer__col">
+          <h4>Venue</h4>
+          <p id="foot-venue"></p>
+          <p id="foot-address"></p>
+        </div>
+        <div class="footer__col">
+          <h4>Hours</h4>
+          <div id="foot-hours"></div>
+        </div>
+        <div class="footer__col">
+          <h4>Contact</h4>
+          <p><a class="link" id="foot-email"></a></p>
+          <p><a class="link" id="foot-phone"></a></p>
+        </div>
+        <div class="footer__col">
+          <h4>Made by</h4>
+          <p id="foot-credits"></p>
+        </div>
+      </div>
+      <p class="footer__legal" id="foot-legal"></p>
+    </div>
+  </footer>
+
+  <!-- ================= BOOKING DIALOG (R7/R8/R9/R10) =======================
+       Hidden until a [data-book] trigger opens it. booking.js swaps the three
+       panels inside .dialog__surface: form -> loading -> confirmation. Mock only:
+       no network, no payment, no storage. -->
+  <div class="dialog" id="booking" role="dialog" aria-modal="true" aria-labelledby="booking-title" hidden>
+    <div class="dialog__scrim" data-close></div>
+    <div class="dialog__surface">
+
+      <!-- FORM PANEL -->
+      <div id="booking-form-panel">
+        <div class="dialog__header">
+          <div>
+            <h2 class="dialog__title" id="booking-title">Reserve your session</h2>
+            <p class="dialog__sub">A demonstration booking — no payment is taken and no ticket is issued.</p>
+          </div>
+          <button class="dialog__close" type="button" data-close aria-label="Close booking">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+
+        <form id="booking-form" novalidate>
+          <p class="form-error-summary" id="form-error-summary" role="alert">
+            <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>
+            <span id="form-error-summary-text"></span>
+          </p>
+
+          <div class="field" id="field-session">
+            <label class="label" for="bk-session">Date &amp; session</label>
+            <div class="field__control">
+              <select class="input" id="bk-session" name="session" aria-describedby="err-session-msg"></select>
+              <span class="field__chevron"><svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+            </div>
+            <p class="error-text">
+              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>
+              <span id="err-session-msg"></span>
+            </p>
+          </div>
+
+          <div class="field" id="field-tier">
+            <label class="label" for="bk-tier">Ticket tier</label>
+            <div class="field__control">
+              <select class="input" id="bk-tier" name="tier" aria-describedby="err-tier-msg"></select>
+              <span class="field__chevron"><svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+            </div>
+            <p class="error-text">
+              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>
+              <span id="err-tier-msg"></span>
+            </p>
+          </div>
+
+          <div class="field" id="field-name">
+            <label class="label" for="bk-name">Name for the reservation</label>
+            <div class="field__control">
+              <input class="input" id="bk-name" name="name" type="text" autocomplete="name" aria-describedby="err-name-msg">
+            </div>
+            <p class="error-text">
+              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>
+              <span id="err-name-msg"></span>
+            </p>
+          </div>
+
+          <div class="field" id="field-email">
+            <label class="label" for="bk-email">Email for your confirmation</label>
+            <div class="field__control">
+              <input class="input" id="bk-email" name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="err-email-msg">
+            </div>
+            <p class="error-text">
+              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>
+              <span id="err-email-msg"></span>
+            </p>
+          </div>
+
+          <button class="btn btn--block" type="submit">Reserve my session</button>
+        </form>
+      </div>
+
+      <!-- LOADING PANEL (R10) -->
+      <div id="booking-loading-panel" class="dialog__loading" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <p role="status" tabindex="-1">Holding your session…</p>
+      </div>
+
+      <!-- CONFIRMATION PANEL (R7) -->
+      <div id="booking-confirm-panel" hidden>
+        <span class="confirm__mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+        </span>
+        <h2 class="dialog__title" id="confirm-title">Your session is held</h2>
+        <p class="confirm__demo">Demo — no charge was made</p>
+        <ul class="summary">
+          <li class="summary__row"><span class="summary__key">Session</span><span class="summary__val mono" id="sum-session"></span></li>
+          <li class="summary__row"><span class="summary__key">Tier</span><span class="summary__val mono" id="sum-tier"></span></li>
+          <li class="summary__row"><span class="summary__key">Name</span><span class="summary__val" id="sum-name"></span></li>
+          <li class="summary__row"><span class="summary__key">Email</span><span class="summary__val" id="sum-email"></span></li>
+        </ul>
+        <p class="caption">This is a demonstration of the booking flow only — no payment was processed, no ticket has been issued, and no information left your browser. In the real exhibition your confirmation would arrive by email.</p>
+        <button class="btn u-mt-4" type="button" data-close>Done</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= TEMPLATES (cloned by render.js) ================= -->
+  <template id="tpl-act">
+    <article class="act">
+      <span class="act__line"></span>
+      <h3 class="h-title"></h3>
+      <p></p>
+    </article>
+  </template>
+
+  <template id="tpl-session-chip">
+    <li class="session-chip">
+      <span class="session-chip__when"></span>
+      <span class="session-chip__badge badge"></span>
+    </li>
+  </template>
+
+  <template id="tpl-tier">
+    <article class="tier">
+      <span class="tier__flag badge badge--flag"></span>
+      <h3 class="tier__name"></h3>
+      <span class="tier__price"></span>
+      <p class="tier__desc"></p>
+      <button class="btn btn--block tier__cta" type="button">
+        <span class="tier__cta-label"></span>
+      </button>
+    </article>
+  </template>
+
+  <!-- Composition root (ADR-001): native ES module, local, no bundler. -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

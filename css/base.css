@@ -1,0 +1,184 @@
+/* base.css — Reset, document defaults, layout container, section rhythm,
+   accessibility utilities, and the GLOBAL reduced-motion floor (R11, ADR-003). */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Anchored sections clear the sticky nav when jumped to. */
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--color-link);
+}
+
+:target {
+  scroll-margin-top: 84px;
+}
+
+/* --- Layout container --- */
+.wrap {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: var(--s4);
+}
+
+/* --- Section vertical rhythm --- */
+.section {
+  position: relative; /* positioning context for the parallax depth layer */
+  overflow: hidden;   /* clip the drifting depth glow within the section */
+  padding-block: var(--s7);
+}
+/* Section content sits above its decorative depth layer. */
+.section > .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.section__head {
+  max-width: 20ch;
+  margin: 0 0 var(--s5);
+}
+
+/* --- Accessibility utilities --- */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--s3);
+  top: -60px;
+  z-index: var(--z-modal);
+  background: var(--color-action);
+  color: var(--color-text-on-action);
+  font-family: var(--font-body);
+  font-weight: var(--fw-semibold);
+  padding: 12px 18px;
+  border-radius: var(--r-sm);
+  text-decoration: none;
+  transition: top var(--dur-fast) var(--ease-standard);
+}
+.skip-link:focus {
+  top: var(--s3);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Body scroll lock while the booking dialog is open (toggled by booking.js as a
+   class so no inline style is needed — keeps the strict CSP free of 'unsafe-inline'). */
+.no-scroll {
+  overflow: hidden;
+}
+
+/* Small, token-based spacing utilities (avoid inline style under strict CSP). */
+.u-mb-2 { margin-bottom: var(--s2); }
+.u-mb-3 { margin-bottom: var(--s3); }
+.u-mb-4 { margin-bottom: var(--s4); }
+.u-mb-5 { margin-bottom: var(--s5); }
+.u-mt-4 { margin-top: var(--s4); }
+
+/* --- Scroll-reveal: content is visible by DEFAULT (reduced-motion / no-JS safe).
+   motion.js opts elements into the hidden->revealed transition only when motion
+   is permitted, by adding `.reveal-ready`; the observer then adds `.is-visible`.
+   The reveal is STAGED, not a flat fade: each direct child rises and fades on an
+   incremental delay, so a room/tier assembles piece by piece as it enters view. */
+.reveal-ready > * {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity var(--dur-reveal) var(--ease-out),
+    transform var(--dur-reveal) var(--ease-out);
+  will-change: opacity, transform;
+}
+.reveal-ready.is-visible > *:nth-child(1) { transition-delay: calc(var(--stagger) * 0); }
+.reveal-ready.is-visible > *:nth-child(2) { transition-delay: calc(var(--stagger) * 1); }
+.reveal-ready.is-visible > *:nth-child(3) { transition-delay: calc(var(--stagger) * 2); }
+.reveal-ready.is-visible > *:nth-child(4) { transition-delay: calc(var(--stagger) * 3); }
+.reveal-ready.is-visible > *:nth-child(5) { transition-delay: calc(var(--stagger) * 4); }
+.reveal-ready.is-visible > *:nth-child(6) { transition-delay: calc(var(--stagger) * 5); }
+.reveal-ready.is-visible > * {
+  opacity: 1;
+  transform: none;
+}
+
+/* ============================================================
+   GLOBAL REDUCED-MOTION FLOOR (R11)
+   One place neutralises every animation/transition and the
+   smooth scroll. motion.js is also a no-op when reduced, so
+   the page degrades to a still, luminous, fully usable state.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  /* Guarantee revealed content is shown even if JS added the ready class. */
+  .reveal-ready > * {
+    opacity: 1 !important;
+    transform: none !important;
+    transition-delay: 0s !important;
+  }
+  /* Hero entrance lands on its final, fully legible state — no rise, no fade. */
+  .hero__copy > * {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  /* Aurora + depth glows freeze to a defined, still luminous field. */
+  .atmosphere__aurora {
+    animation: none !important;
+    opacity: 0.5;
+    transform: skewY(-5deg);
+  }
+}

@@ -1,0 +1,12 @@
+/* SUPERSEDED — not linked by app/index.html.
+
+   The active design system lives under app/css/ (ARCHITECTURE §2 "styles" work
+   package: app/css/tokens.css, base.css, atoms.css, molecules.css). That is the
+   set app/index.html links and that app/js/* binds to (e.g. .navbar__link,
+   .session-chip, .story__grid, .frame, .form-error-summary, .summary, the
+   .reveal-ready hook and the --dur-reveal / --gradient-nebula tokens).
+
+   This root-level file is an earlier copy from before the system was extended
+   during implement. It is intentionally emptied to keep ONE source of truth and
+   avoid a divergent second design system. See app/css/tokens.css for the real
+   tokens, and app/IMPLEMENTATION.md for the reconciliation note. */

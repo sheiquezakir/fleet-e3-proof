@@ -1,0 +1,4 @@
+/* SUPERSEDED — not linked by app/index.html.
+   The active molecules layer is app/css/molecules.css (ARCHITECTURE §2 "styles"
+   package). This root-level copy is intentionally emptied to keep a single
+   source of truth. See app/css/molecules.css and app/IMPLEMENTATION.md. */

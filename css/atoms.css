@@ -1,0 +1,306 @@
+/* atoms.css — smallest reusable pieces: headings, kickers, body text, label,
+   button, input, icon, badge, spinner, link, error-text. All values are tokens. */
+
+/* ---------------- Headings & kickers ---------------- */
+.h-display {
+  font-family: var(--font-display);
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+  /* Even the two authored lines and keep any reflow from spilling to a third. */
+  text-wrap: balance;
+  margin: 0;
+}
+.h-display em {
+  font-style: italic;
+  color: var(--color-highlight);
+  font-weight: var(--fw-medium);
+}
+
+.h-headline {
+  font-family: var(--font-display);
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-headline);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+  margin: 0;
+}
+
+.h-title {
+  font-family: var(--font-display);
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-title);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+  margin: 0;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-action);
+  margin: 0 0 var(--s3);
+}
+
+.brandmark {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-brand);
+  text-transform: uppercase;
+  color: var(--color-action);
+  margin: 0 0 var(--s4);
+}
+
+/* ---------------- Body text roles ---------------- */
+.lede {
+  font-size: var(--fs-lede);
+  line-height: var(--lh-snug);
+  font-weight: var(--fw-light);
+  color: var(--color-text-secondary);
+  margin: 0;
+  max-width: 62ch;
+}
+.body {
+  font-size: var(--fs-lg);
+  line-height: var(--lh-body);
+  font-weight: var(--fw-light);
+  color: var(--color-text-secondary);
+  margin: 0;
+  max-width: 64ch;
+}
+.caption {
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-snug);
+  color: var(--color-text-secondary);
+  font-weight: var(--fw-light);
+  margin: 0;
+}
+.note {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  line-height: var(--lh-body);
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  margin: 0 0 var(--s1);
+}
+
+/* ---------------- Link ---------------- */
+.link {
+  color: var(--color-link);
+  text-decoration: none;
+  border-bottom: var(--bw-hair) solid transparent;
+  transition: border-color var(--dur-fast) var(--ease-standard);
+}
+.link:hover {
+  border-bottom-color: currentColor;
+}
+.link:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+  border-radius: 2px;
+}
+
+/* ---------------- Button ---------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  font-family: var(--font-body);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-flat);
+  padding: 12px 22px;
+  min-height: var(--button-min-h);
+  border-radius: var(--button-radius);
+  border: var(--bw-hair) solid transparent;
+  background: var(--color-action);
+  color: var(--color-text-on-action);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-standard),
+    box-shadow var(--dur-fast) var(--ease-standard),
+    transform var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard);
+}
+.btn:hover {
+  background: var(--color-action-hover);
+  transform: translateY(-1px);
+}
+.btn:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+.btn[disabled],
+.btn[aria-disabled='true'] {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn--lg {
+  font-size: var(--fs-lg);
+  padding: 15px 28px;
+  min-height: var(--button-min-h-lg);
+  box-shadow: var(--glow);
+}
+.btn--lg:hover {
+  box-shadow: var(--glow-strong);
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: var(--color-text-secondary);
+  color: var(--color-text-primary);
+  box-shadow: none;
+}
+.btn--ghost:hover {
+  background: transparent;
+  border-color: var(--color-action);
+  box-shadow: none;
+}
+
+.btn--block {
+  width: 100%;
+}
+
+/* ---------------- Icon (author-drawn SVG, never emoji/font) ---------------- */
+.icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icon--sm {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2;
+}
+.icon--lg {
+  width: 24px;
+  height: 24px;
+}
+
+/* ---------------- Input / Select ---------------- */
+.input {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  line-height: var(--lh-snug);
+  padding: 12px 14px;
+  min-height: var(--input-min-h);
+  background: var(--input-bg);
+  border: var(--bw-hair) solid var(--input-border);
+  border-radius: var(--input-radius);
+  color: var(--color-text-primary);
+  transition: border-color var(--dur-fast) var(--ease-standard);
+}
+.input::placeholder {
+  color: var(--color-text-secondary);
+  opacity: 0.7;
+}
+.input:hover {
+  border-color: var(--color-text-secondary);
+}
+.input:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 1px;
+  border-color: var(--color-action);
+}
+.input[aria-invalid='true'] {
+  border-color: var(--color-danger);
+}
+select.input {
+  appearance: none;
+  cursor: pointer;
+  /* leave room for the author-drawn chevron laid over it in molecules */
+  padding-right: 40px;
+}
+select.input option[disabled] {
+  color: var(--color-text-secondary);
+}
+
+/* ---------------- Badge ---------------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  padding: 4px 11px;
+  border-radius: var(--r-pill);
+  border: var(--bw-hair) solid var(--color-border);
+  color: var(--color-text-secondary);
+}
+.badge--flag {
+  background: var(--color-action);
+  color: var(--color-text-on-action);
+  border-color: transparent;
+}
+.badge--soldout {
+  color: var(--color-danger);
+  border-color: var(--color-danger);
+  background: var(--halpha-a08);
+  padding: 5px 11px;
+}
+
+/* ---------------- Inline error text (R8) ---------------- */
+.error-text {
+  display: flex;
+  gap: var(--s1);
+  align-items: flex-start;
+  color: var(--color-danger);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-snug);
+  margin: var(--s1) 0 0;
+}
+.error-text .icon {
+  margin-top: 2px;
+}
+
+/* ---------------- Spinner (R10) — halts under reduced-motion ---------------- */
+.spinner {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--r-pill);
+  border: var(--bw-rail) solid var(--line-a22);
+  border-top-color: var(--color-action);
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Static ring — still a clear "working" indicator, no spin. */
+  .spinner {
+    animation: none;
+    border-top-color: var(--color-action);
+    border-right-color: var(--color-action);
+  }
+}
